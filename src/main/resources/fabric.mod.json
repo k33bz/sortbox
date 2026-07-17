@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "sortbox",
+  "version": "${version}",
+  "name": "Sortbox",
+  "description": "Server-side chest and inventory sorting: double-click an empty slot to sort. Alphabetical or registry-id order, optional stack merging and quick-stack from your inventory. Vanilla clients connect with no mods.",
+  "authors": [
+    "k33bz"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.k33bz.sortbox.Sortbox"
+    ]
+  },
+  "mixins": [
+    "sortbox.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
