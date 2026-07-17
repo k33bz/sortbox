@@ -58,14 +58,14 @@ public final class SortboxCommands {
             return 0;
         }
         PlayerSettings.Settings s = PlayerSettings.of(player);
-        player.sendSystemMessage(Component.literal(String.format(Locale.ROOT,
+        ctx.getSource().sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
                         "Sort: %s order · merge %s · quick-stack %s",
                         s.mode, s.merge ? "ON" : "OFF", s.stack ? "ON" : "OFF"))
-                .withStyle(ChatFormatting.GOLD));
-        player.sendSystemMessage(Component.literal(
+                .withStyle(ChatFormatting.GOLD), false);
+        ctx.getSource().sendSuccess(() -> Component.literal(
                         "Double-click an empty slot in a chest or your inventory to sort. "
                                 + "/sort alpha|id · /sort merge on|off · /sort stack on|off")
-                .withStyle(ChatFormatting.GRAY));
+                .withStyle(ChatFormatting.GRAY), false);
         return 1;
     }
 
@@ -76,10 +76,10 @@ public final class SortboxCommands {
         }
         PlayerSettings.of(player).mode = mode;
         PlayerSettings.save();
-        player.sendSystemMessage(Component.literal(String.format(Locale.ROOT,
+        ctx.getSource().sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
                         "Sort order: %s (%s).", mode,
                         PlayerSettings.MODE_ALPHA.equals(mode) ? "by display name" : "by registry id"))
-                .withStyle(ChatFormatting.GOLD));
+                .withStyle(ChatFormatting.GOLD), false);
         return 1;
     }
 
@@ -91,9 +91,9 @@ public final class SortboxCommands {
         }
         apply.accept(PlayerSettings.of(player), value);
         PlayerSettings.save();
-        player.sendSystemMessage(Component.literal(String.format(Locale.ROOT,
+        ctx.getSource().sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
                 "%s %s.", "merge".equals(name) ? "Stack merging" : "Quick-stack",
-                value ? "ON" : "OFF")).withStyle(ChatFormatting.GOLD));
+                value ? "ON" : "OFF")).withStyle(ChatFormatting.GOLD), false);
         return 1;
     }
 }
