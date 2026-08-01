@@ -1,0 +1,32 @@
+name: ci
+on:
+  push:
+    branches: [mainline]
+
+jobs:
+  # Proves the 1Password pipeline: org secret = SA token, org variable = op:// reference.
+  op-smoke:
+    runs-on: debian-op
+    steps:
+      - name: resolve canary secret from 1Password
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          OP_REF: ${{ vars.OP_REF_CI_CANARY }}
+        run: |
+          VAL="$(op read "$OP_REF")"
+          echo "::add-mask::$VAL"
+          test -n "$VAL"
+          echo "canary resolved (${#VAL} chars) — op secret pipeline OK"
+
+  build:
+    runs-on: debian-op
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: gradle build
+        run: ./gradlew build --no-daemon
+      - name: built jars
+        run: ls -la build/libs/
