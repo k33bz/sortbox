@@ -26,6 +26,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+          cache: gradle
       - name: gradle build
         run: ./gradlew build --no-daemon
       - name: built jars
